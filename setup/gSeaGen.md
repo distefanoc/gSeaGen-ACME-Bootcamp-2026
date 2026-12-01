@@ -269,6 +269,12 @@ The main simulation output is `files/test.1.et.root`, which contains the simulat
 
 We will use this file to verify that the generated events can be read in the next section.
 
+### Troubleshooting: host environment interference
+
+By default, Apptainer inherits some environment variables from the host system. If you already have scientific software installed on your machine (e.g. ROOT, GENIE or Pythia), these variables may interfere with the software configuration inside the container, potentially causing initialization or runtime errors.
+
+If you encounter such problems, try adding the `--cleanenv` option immediately after `apptainer exec` in the execution command (in `scripts/run_test.sh` if the test simulation fails). This prevents most environment variables from the host system from being inherited, while preserving the software environment defined inside the container.
+
 ## 6. Check the simulation output
 
 We will now verify that the test simulation produced events and that the ROOT output file can be opened.
